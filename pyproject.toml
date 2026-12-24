@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grok-claude-mcp-bridge"
+version = "0.1.0"
+description = "Sandboxed MCP server that lets a remote AI client (e.g. Grok) read and write selected workspace folders with secret filtering, plus a message inbox and an optional bridge to a second CLI agent (e.g. Claude Code)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Milos Tomi" }]
+dependencies = [
+  "mcp>=1.9,<2",
+  "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+mcp-bridge = "mcp_bridge.server:main"
+mcp-bridge-worker = "mcp_bridge.worker:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
